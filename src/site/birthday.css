@@ -185,3 +185,32 @@
 .birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero .birthday-copy{padding-bottom:2vh}
 @media(max-width:640px){.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero{padding:100px 22px 68px}}
 @media(prefers-reduced-motion:reduce){.birthday-page .birthday-curtain-stage[data-curtain-ready="true"]{height:auto}.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-curtain-window{position:relative;height:auto;overflow:visible}.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero,.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-film{position:relative;inset:auto;height:100svh;transform:none;box-shadow:none}}
+
+
+/* Two pleated velvet leaves split from the centre as the page scrolls. */
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero{
+  background:transparent;transform:none;box-shadow:none;overflow:hidden;pointer-events:none;
+}
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::before,
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::after{
+  content:"";position:absolute;top:0;bottom:0;inset-block:0;width:50.12%;height:100%;z-index:0;border:0;pointer-events:none;will-change:transform;
+  background-color:#632321;
+  background-image:linear-gradient(0deg,#25070970 0%,transparent 30%,#9e535122 72%,#3b0f1455 100%),repeating-linear-gradient(90deg,#2d0a0d 0%,#4b1118 1.1%,#843a3c 3.2%,#a45151 4.6%,#793034 6.2%,#4a141a 7.9%,#290a0d 9.5%,#4c151b 11%,#743035 12.8%);
+  background-size:100% 100%;
+  box-shadow:inset 0 0 45px #1a030840,0 0 20px #16050880;
+}
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::before{
+  left:0;right:auto;transform:translate3d(var(--curtain-y),0,0);border-right:1px solid #e2ad9066;box-shadow:inset -12px 0 20px #21060966,12px 0 25px #12030480;
+}
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::after{
+  right:0;left:auto;transform:translate3d(calc(0% - var(--curtain-y)),0,0);border-left:1px solid #e2ad9066;box-shadow:inset 12px 0 20px #21060966,-12px 0 25px #12030480;
+  background-image:linear-gradient(0deg,#25070970 0%,transparent 30%,#9e535122 72%,#3b0f1455 100%),repeating-linear-gradient(270deg,#2d0a0d 0%,#4b1118 1.1%,#843a3c 3.2%,#a45151 4.6%,#793034 6.2%,#4a141a 7.9%,#290a0d 9.5%,#4c151b 11%,#743035 12.8%);
+}
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero .birthday-copy,
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero .birthday-celebration{
+  opacity:clamp(0,calc(1 - var(--curtain-progress) * 3.6),1);
+}
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero .birthday-scroll{pointer-events:auto}
+.birthday-page .birthday-curtain-stage[data-curtain-opened="true"] .birthday-hero .birthday-copy,
+.birthday-page .birthday-curtain-stage[data-curtain-opened="true"] .birthday-hero .birthday-celebration{visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero{background:radial-gradient(ellipse at 50% 28%,#8b4241 0%,#632321 49%,#3b1718 100%);pointer-events:auto}.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::before,.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::after{display:none}.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero .birthday-copy{visibility:visible;opacity:1}}
