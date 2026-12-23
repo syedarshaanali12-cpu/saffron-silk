@@ -47,7 +47,7 @@ export default function Birthday({content,settings}){
             <span className="birthday-tape birthday-tape--one" aria-hidden="true"/>
             <span className="birthday-tape birthday-tape--two" aria-hidden="true"/>
             <div className="birthday-copy">
-              <h1>{page.heading}<em className="birthday-name">{page.name}</em></h1>
+              <h1>MY LIDUL MUNCHKIN<em className="birthday-name">{page.name}</em></h1>
               <div className="birthday-flourish" aria-hidden="true">♡</div>
               {page.introduction&&<p className="birthday-intro">{page.introduction}</p>}
               {(photos.length>0||page.letterHeading||page.letter)&&<a className="birthday-scroll" href={photos.length>0?"#birthday-photos":"#birthday-letter"}>For you <span aria-hidden="true">↓</span></a>}
