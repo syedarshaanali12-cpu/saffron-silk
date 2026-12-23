@@ -37,7 +37,7 @@ function BirthdayMontage({content,page,photos}){
     const unique=items=>items.filter(Boolean).filter((item,i,array)=>array.findIndex(x=>x.src===item.src)===i).slice(0,3);
     const home=content?.home?.media||{},story=content?.story||{},events=content?.events||{},catering=content?.catering||{},menu=content?.menu||{};
     const chapters=[
-      {label:'The Pilgrimage',accent:'where it all began.',media:unique([media(home.videoSrc,'video'),media(home.imageOne),media(home.imageTwo)])},
+      {label:'The Pilgrimage',accent:'where it all began.',media:unique([media(home.videoSrc,'video'),media(asset+'sticker_04.png'),media(asset+'sticker_07.png')])},
       {label:'Our Story',accent:'two hearts unified.',media:unique([media(story.leadPhoto?.src),...(story.photos||[]).filter(Boolean).map(photo=>media(photo.src))])},
       {label:'Her Beauty',accent:'my lidul munchkin.',media:unique([media(events.leadImage),...(events.cards||[]).filter(Boolean).map(card=>media(card.image))])},
       {label:'Arsh',accent:'always yours.',media:unique([media(catering.leadImage),media(catering.editorial?.image)])},
