@@ -6,6 +6,8 @@ export const defaultBirthday = {
   heading: 'HAPPY BIRTHDAY',
   name: 'Ilma.',
   introduction: '',
+  videoSrc: '',
+  videoPoster: '',
   letterHeading: '',
   letter: '',
   photos: [{src:'',caption:''},{src:'',caption:''},{src:'',caption:''}]
@@ -28,6 +30,8 @@ export default function Birthday({content,settings}){
       .birthday-page .birthday-intro{max-width:680px;margin:28px auto 0;font:400 16px/1.9 "Manrope",Arial,sans-serif;white-space:pre-wrap;color:#f0ebe3}
       .birthday-page .birthday-back{position:absolute;top:37px;left:36px;color:#fffaf2;font-size:12px;letter-spacing:.1em}
       .birthday-page .birthday-scroll{display:inline-flex;align-items:center;gap:18px;border-bottom:1px solid #cebaa1;padding:12px 0;margin:36px auto 0;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+      .birthday-page .birthday-film{position:relative;width:100%;height:100svh;min-height:420px;background:#120b09;overflow:hidden;isolation:isolate}
+      .birthday-page .birthday-film video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
       .birthday-page .birthday-letter{background:#f0ebe3;color:#632321;padding:clamp(64px,10vw,150px) 24px;text-align:center}
       .birthday-page .birthday-letter-inner{max-width:780px;margin:auto}
       .birthday-page .birthday-letter h2{font:italic 500 clamp(44px,7vw,96px)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 35px;overflow-wrap:anywhere}
@@ -46,9 +50,10 @@ export default function Birthday({content,settings}){
     {content?.shared?.navigation?<SiteHeader content={content} active="/birthday" tone="dark"/>:<Link className="birthday-back" to="/">← The Pilgrimage</Link>}
     <SakuraPetals settings={settings}/>
     <section className="birthday-hero">
-      <div className="birthday-copy"><div className="birthday-mark" aria-hidden="true">I/A</div><h1>{page.heading}<em className="birthday-name">{page.name}</em></h1>{page.introduction&&<p className="birthday-intro">{page.introduction}</p>}{(page.letter||page.letterHeading||photos.length>0)&&<a className="birthday-scroll" href="#birthday-memories">For you <span>↓</span></a>}</div>
+      <div className="birthday-copy"><div className="birthday-mark" aria-hidden="true">I/A</div><h1>{page.heading}<em className="birthday-name">{page.name}</em></h1>{page.introduction&&<p className="birthday-intro">{page.introduction}</p>}{(page.videoSrc||page.letter||page.letterHeading||photos.length>0)&&<a className="birthday-scroll" href="#birthday-memories">For you <span>↓</span></a>}</div>
     </section>
     <div id="birthday-memories">
+      {page.videoSrc&&<section className="birthday-film" aria-label="Birthday video"><video key={page.videoSrc} src={page.videoSrc} poster={page.videoPoster||undefined} autoPlay muted loop playsInline controls preload="metadata" /></section>}
       {photos.length>0&&<section className="birthday-gallery" aria-label="Birthday photographs">{photos.map((photo,index)=><figure className="birthday-photo" key={index}><img loading="lazy" src={photo.src} alt={photo.caption||'Birthday memory'}/>{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>)}</section>}
       {(page.letterHeading||page.letter)&&<section className="birthday-letter"><div className="birthday-letter-inner">{page.letterHeading&&<h2>{page.letterHeading}</h2>}{page.letter&&<p>{page.letter}</p>}</div></section>}
     </div>
