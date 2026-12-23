@@ -50,17 +50,14 @@ export default function Birthday({content,settings}){
               <h1>{page.heading}<em className="birthday-name">{page.name}</em></h1>
               <div className="birthday-flourish" aria-hidden="true">♡</div>
               {page.introduction&&<p className="birthday-intro">{page.introduction}</p>}
-              <a className="birthday-scroll" href="#birthday-favourites">For you <span aria-hidden="true">↓</span></a>
+              {(photos.length>0||page.letterHeading||page.letter)&&<a className="birthday-scroll" href={photos.length>0?"#birthday-photos":"#birthday-letter"}>For you <span aria-hidden="true">↓</span></a>}
             </div>
           </div>
           <StickerGroup side="right" numbers={stickerGroups[1]}/>
         </div>
       </section>
-      <section id="birthday-favourites" className="birthday-favourites" aria-label="Ilma’s favourites">
-        <figure className="birthday-collage"><img src={asset+'ilmas-favourites.webp'} alt="Ilma’s favourites — a handmade collage of books, a pink mouse, a scooter, white chocolate, kajal, music, Diet Coke and coffee." width="1448" height="1086" loading="lazy"/></figure>
-      </section>
-      {photos.length>0&&<section className="birthday-gallery" aria-label="Birthday photographs">{photos.map((photo,index)=><figure className="birthday-photo" key={index}><img loading="lazy" src={photo.src} alt={photo.caption||'Birthday memory'}/>{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>)}</section>}
-      {(page.letterHeading||page.letter)&&<section className="birthday-letter"><div className="birthday-letter-inner">{page.letterHeading&&<h2>{page.letterHeading}</h2>}{page.letter&&<p>{page.letter}</p>}</div></section>}
+      {photos.length>0&&<section id="birthday-photos" className="birthday-gallery" aria-label="Birthday photographs">{photos.map((photo,index)=><figure className="birthday-photo" key={index}><img loading="lazy" src={photo.src} alt={photo.caption||'Birthday memory'}/>{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>)}</section>}
+      {(page.letterHeading||page.letter)&&<section id="birthday-letter" className="birthday-letter"><div className="birthday-letter-inner">{page.letterHeading&&<h2>{page.letterHeading}</h2>}{page.letter&&<p>{page.letter}</p>}</div></section>}
     </div>
     <footer className="birthday-end"><Link to="/contact">← What Now</Link></footer>
   </main>
