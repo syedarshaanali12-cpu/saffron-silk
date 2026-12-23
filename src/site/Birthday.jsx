@@ -58,7 +58,7 @@ export default function Birthday({content,settings}){
         </div>
       </section>
       {photos.length>0&&<section id="birthday-photos" className="birthday-gallery" aria-label="Birthday memories">{photos.map((photo,index)=><figure className="birthday-photo" key={index}>{isBirthdayVideo(photo)?<video key={photo.src} src={photo.src} autoPlay muted loop playsInline controls preload="metadata" aria-label={photo.caption||'Birthday memory video'}/>:<img loading="lazy" src={photo.src} alt={photo.caption||'Birthday memory'}/>}{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>)}</section>}
-      {(page.letterHeading||page.letter)&&<section id="birthday-letter" className="birthday-letter"><div className="birthday-letter-inner">{page.letterHeading&&<h2>{page.letterHeading}</h2>}{page.letter&&<p>{page.letter}</p>}</div></section>}
+      {(page.letterHeading||page.letter)&&<section id="birthday-letter" className="birthday-letter"><div className="birthday-letter-inner">{page.letterHeading&&<h2>{page.letterHeading}</h2>}{page.letter&&<p>{page.letter}</p>}<p style={{textAlign:'center',margin:'42px auto 0',fontFamily:'Cormorant Garamond, Georgia, serif',fontStyle:'italic',fontSize:'clamp(27px,4vw,48px)',lineHeight:1.2}}>kal chaldo na ab</p></div></section>}
     </div>
     <footer className="birthday-end"><Link to="/contact">← What Now</Link></footer>
   </main>
