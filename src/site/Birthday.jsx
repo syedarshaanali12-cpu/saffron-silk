@@ -76,6 +76,8 @@ function BirthdayMontage({content,page,photos}){
 
 export default function Birthday({content,settings}){
   const scrollRoot=useRef(null);
+  const curtainStage=useRef(null);
+  const curtainWindow=useRef(null);
   const page={...defaultBirthday,...content?.birthday};
   const photos=(Array.isArray(page.photos)?page.photos:[]).filter(photo=>photo?.src);
   useEffect(()=>{window.scrollTo(0,0);const previous=document.title;document.title='Happy Birthday | The Pilgrimage';return()=>{document.title=previous}},[]);
@@ -89,9 +91,21 @@ export default function Birthday({content,settings}){
     root.querySelectorAll('[data-scroll-reveal]').forEach(node=>{if(node.dataset.scrollVisible!=='true')observer.observe(node)});
     return()=>observer.disconnect();
   },[page.videoSrc,photos.length,Boolean(page.letter||page.letterHeading)]);
+  useEffect(()=>{
+    const stage=curtainStage.current,frame=curtainWindow.current;
+    if(!stage||!frame||!page.videoSrc||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    stage.dataset.curtainReady='true';
+    let raf=0;
+    const measure=()=>{raf=0;const travel=Math.max(1,stage.offsetHeight-frame.offsetHeight);const progress=Math.max(0,Math.min(1,-stage.getBoundingClientRect().top/travel));stage.style.setProperty('--curtain-y',(-100*progress)+'%');stage.style.setProperty('--curtain-progress',String(progress));};
+    const schedule=()=>{if(!raf)raf=requestAnimationFrame(measure)};
+    measure();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
+    return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);if(raf)cancelAnimationFrame(raf);delete stage.dataset.curtainReady;stage.style.removeProperty('--curtain-y');stage.style.removeProperty('--curtain-progress');};
+  },[page.videoSrc]);
   return <main ref={scrollRoot} className="subpage birthday-page">
     {content?.shared?.navigation?<SiteHeader content={content} active="/birthday" tone="dark"/>:<Link className="birthday-back" to="/">← The Pilgrimage</Link>}
     <SakuraPetals settings={settings}/>
+    <div ref={curtainStage} className={"birthday-curtain-stage"+(page.videoSrc?" has-film":"")}>
+      <div ref={curtainWindow} className="birthday-curtain-window">
     <section className="birthday-hero">
       <div className="birthday-celebration" aria-hidden="true">
         {Array.from({length:42},(_,i)=><i key={'confetti-'+i} className="birthday-confetti" style={{'--x':((i*37+7)%100)+'%','--delay':((i%12)*.12)+'s','--duration':(5.5+(i%8)*.4)+'s','--drift':(((i*19)%150)-75)+'px','--rotation':((i%7+2)*180)+'deg','--tone':['#f4d7a4','#e4ceba','#e99b9c','#fffaf2'][i%4]}}/>)}
@@ -104,8 +118,11 @@ export default function Birthday({content,settings}){
         <a className="birthday-scroll" href="#birthday-memories">For you <span aria-hidden="true">↓</span></a>
       </div>
     </section>
-    <div id="birthday-memories">
-      {page.videoSrc&&<section className="birthday-film" data-scroll-reveal="film" aria-label="Birthday video"><video key={page.videoSrc} src={page.videoSrc} poster={page.videoPoster||undefined} autoPlay muted loop playsInline controls preload="metadata" /></section>}
+      {page.videoSrc&&<section className="birthday-film" aria-label="Birthday video"><video key={page.videoSrc} src={page.videoSrc} poster={page.videoPoster||undefined} autoPlay muted loop playsInline controls preload="metadata" /></section>}
+      </div>
+      <div id="birthday-memories" className="birthday-film-anchor" aria-hidden="true"/>
+    </div>
+    <div>
       <section className="birthday-scrapbook-section" data-scroll-reveal="scrapbook" aria-label="Birthday scrapbook">
         <div className="birthday-scrapbook">
           <StickerGroup side="left" numbers={stickerGroups[0]}/>
