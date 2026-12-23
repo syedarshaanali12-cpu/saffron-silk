@@ -63,7 +63,7 @@ function BirthdayMontage({content,page,photos}){
   const current=slides[index%slides.length];
   if(!current)return null;
   const advance=delta=>setIndex(i=>(i+delta+slides.length)%slides.length);
-  return <section ref={sectionRef} className="birthday-montage" aria-label="The Pilgrimage closing montage">
+  return <section ref={sectionRef} className="birthday-montage" data-scroll-reveal="montage" aria-label="The Pilgrimage closing montage">
     <div className="birthday-montage-mark">I/A</div>
     <div className="birthday-montage-stage" key={index}>
       <div className="birthday-montage-main"><MontageMedia item={current.media[0]} className="birthday-montage-image" active={visible&&playing}/></div>
@@ -75,10 +75,21 @@ function BirthdayMontage({content,page,photos}){
 }
 
 export default function Birthday({content,settings}){
+  const scrollRoot=useRef(null);
   const page={...defaultBirthday,...content?.birthday};
   const photos=(Array.isArray(page.photos)?page.photos:[]).filter(photo=>photo?.src);
   useEffect(()=>{window.scrollTo(0,0);const previous=document.title;document.title='Happy Birthday | The Pilgrimage';return()=>{document.title=previous}},[]);
-  return <main className="subpage birthday-page">
+  useEffect(()=>{
+    const root=scrollRoot.current;
+    if(!root||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    root.dataset.scrollReady='true';
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){entry.target.dataset.scrollVisible='true';observer.unobserve(entry.target)}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:0});
+    root.querySelectorAll('[data-scroll-reveal]').forEach(node=>{if(node.dataset.scrollVisible!=='true')observer.observe(node)});
+    return()=>observer.disconnect();
+  },[page.videoSrc,photos.length,Boolean(page.letter||page.letterHeading)]);
+  return <main ref={scrollRoot} className="subpage birthday-page">
     {content?.shared?.navigation?<SiteHeader content={content} active="/birthday" tone="dark"/>:<Link className="birthday-back" to="/">← The Pilgrimage</Link>}
     <SakuraPetals settings={settings}/>
     <section className="birthday-hero">
@@ -94,8 +105,8 @@ export default function Birthday({content,settings}){
       </div>
     </section>
     <div id="birthday-memories">
-      {page.videoSrc&&<section className="birthday-film" aria-label="Birthday video"><video key={page.videoSrc} src={page.videoSrc} poster={page.videoPoster||undefined} autoPlay muted loop playsInline controls preload="metadata" /></section>}
-      <section className="birthday-scrapbook-section" aria-label="Birthday scrapbook">
+      {page.videoSrc&&<section className="birthday-film" data-scroll-reveal="film" aria-label="Birthday video"><video key={page.videoSrc} src={page.videoSrc} poster={page.videoPoster||undefined} autoPlay muted loop playsInline controls preload="metadata" /></section>}
+      <section className="birthday-scrapbook-section" data-scroll-reveal="scrapbook" aria-label="Birthday scrapbook">
         <div className="birthday-scrapbook">
           <StickerGroup side="left" numbers={stickerGroups[0]}/>
           <div className="birthday-paper">
@@ -111,8 +122,8 @@ export default function Birthday({content,settings}){
           <StickerGroup side="right" numbers={stickerGroups[1]}/>
         </div>
       </section>
-      {photos.length>0&&<section id="birthday-photos" className="birthday-gallery" aria-label="Birthday memories">{photos.map((photo,index)=><figure className="birthday-photo" key={index}>{isBirthdayVideo(photo)?<video key={photo.src} src={photo.src} autoPlay muted loop playsInline controls preload="metadata" aria-label={photo.caption||'Birthday memory video'}/>:<img loading="lazy" src={photo.src} alt={photo.caption||'Birthday memory'}/>}{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>)}</section>}
-      {(page.letterHeading||page.letter)&&<section id="birthday-letter" className="birthday-letter"><div className="birthday-letter-inner">{page.letterHeading&&<h2>{page.letterHeading}</h2>}{page.letter&&<p>{page.letter}</p>}<p style={{textAlign:'center',margin:'42px auto 0',fontFamily:'Cormorant Garamond, Georgia, serif',fontStyle:'italic',fontSize:'clamp(27px,4vw,48px)',lineHeight:1.2}}>kal chaldo na ab</p></div></section>}
+      {photos.length>0&&<section id="birthday-photos" className="birthday-gallery" aria-label="Birthday memories">{photos.map((photo,index)=><figure className="birthday-photo" data-scroll-reveal="video-card" key={index}>{isBirthdayVideo(photo)?<video key={photo.src} src={photo.src} autoPlay muted loop playsInline controls preload="metadata" aria-label={photo.caption||'Birthday memory video'}/>:<img loading="lazy" src={photo.src} alt={photo.caption||'Birthday memory'}/>}{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>)}</section>}
+      {(page.letterHeading||page.letter)&&<section id="birthday-letter" className="birthday-letter"><div className="birthday-letter-inner" data-scroll-reveal="letter">{page.letterHeading&&<h2>{page.letterHeading}</h2>}{page.letter&&<p>{page.letter}</p>}<p style={{textAlign:'center',margin:'42px auto 0',fontFamily:'Cormorant Garamond, Georgia, serif',fontStyle:'italic',fontSize:'clamp(27px,4vw,48px)',lineHeight:1.2}}>kal chaldo na ab</p></div></section>}
     </div>
     <BirthdayMontage content={content} page={page} photos={photos}/>
     <footer className="birthday-end"><Link to="/contact">← What Now</Link></footer>
