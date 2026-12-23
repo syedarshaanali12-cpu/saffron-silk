@@ -82,3 +82,29 @@
 }
 
 .birthday-page .birthday-photo video{display:block;width:100%;height:auto;max-height:800px;object-fit:contain;background:#120b09}
+
+/* Cinematic closing montage from the existing Pilgrimage chapters. */
+.birthday-page .birthday-montage{position:relative;overflow:hidden;padding:clamp(38px,6vw,88px) clamp(18px,5vw,86px);background:radial-gradient(ellipse at 50% 0%,#75403a 0%,#371a18 50%,#140d0c 100%);color:#fffaf2}
+.birthday-page .birthday-montage-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid #cebaa180;border-radius:50%;color:#cebaa1;margin:0 auto 28px;font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.1em}
+.birthday-page .birthday-montage-stage{position:relative;min-height:500px;aspect-ratio:16/9;max-height:82svh;max-width:1360px;margin:0 auto;overflow:hidden;isolation:isolate;background:#2b1916;border:1px solid #cebaa14d;animation:birthday-montage-in .7s cubic-bezier(.16,1,.3,1) both}
+.birthday-page .birthday-montage-main{position:absolute;inset:0;overflow:hidden}
+.birthday-page .birthday-montage-main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100908a3 0%,#10090812 65%),linear-gradient(0deg,#100908df 0%,#10090800 60%)}
+.birthday-page .birthday-montage-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.birthday-page .birthday-montage-main .birthday-montage-image{animation:birthday-montage-zoom 5.2s ease-out both}
+.birthday-page .birthday-montage-insets{position:absolute;right:4%;top:6%;bottom:13%;width:29%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8%;z-index:2;pointer-events:none}
+.birthday-page .birthday-montage-frame{position:relative;width:77%;height:43%;max-height:260px;min-height:0;padding:6px;background:#f2e8db;box-shadow:0 16px 35px #120b09a3;overflow:hidden}
+.birthday-page .birthday-montage-frame--1{transform:rotate(9deg) translateX(6%)}
+.birthday-page .birthday-montage-frame--2{transform:rotate(-8deg) translateX(-12%)}
+.birthday-page .birthday-montage-caption{position:absolute;z-index:3;left:6%;bottom:9%;width:65%;text-shadow:0 2px 22px #0008}
+.birthday-page .birthday-montage-caption h2{font:400 clamp(48px,9vw,148px)/.84 "Bebas Neue",Impact,sans-serif;letter-spacing:.025em;margin:0;color:#fffaf2}
+.birthday-page .birthday-montage-caption p{font:italic 500 clamp(28px,4.6vw,66px)/1 "Cormorant Garamond",Georgia,serif;color:#e6d0bb;margin:14px 0 0}
+.birthday-page .birthday-montage-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto 0}
+.birthday-page .birthday-montage-controls button{cursor:pointer;border:1px solid #cebaa155;color:#fffaf2;background:transparent;border-radius:50%;width:40px;height:40px;font-size:16px}
+.birthday-page .birthday-montage-controls button:hover,.birthday-page .birthday-montage-controls button:focus-visible{background:#cebaa12c}
+.birthday-page .birthday-montage-dots{display:flex;justify-content:center;gap:5px}
+.birthday-page .birthday-montage-dots button{height:10px;width:22px;border-radius:99px;background:#cebaa133;border:0;padding:0}
+.birthday-page .birthday-montage-dots button[aria-current="true"]{background:#e6d0bb}
+@keyframes birthday-montage-in{from{opacity:.35;transform:scale(.995)}to{opacity:1;transform:scale(1)}}
+@keyframes birthday-montage-zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media(max-width:650px){.birthday-page .birthday-montage-stage{aspect-ratio:4/5;min-height:420px;max-height:82svh}.birthday-page .birthday-montage-caption{width:88%;bottom:7%}.birthday-page .birthday-montage-insets{width:40%;top:5%;bottom:30%;right:4%}.birthday-page .birthday-montage-caption h2{font-size:clamp(52px,13vw,90px)}.birthday-page .birthday-montage-caption p{font-size:clamp(26px,7vw,44px)}.birthday-page .birthday-montage-controls{gap:7px}.birthday-page .birthday-montage-controls button{width:34px;height:34px}.birthday-page .birthday-montage-dots button{width:15px;height:8px}}
+@media(prefers-reduced-motion:reduce){.birthday-page .birthday-montage-stage,.birthday-page .birthday-montage-main .birthday-montage-image{animation:none}}

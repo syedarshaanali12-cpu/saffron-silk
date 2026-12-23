@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SiteHeader, SakuraPetals } from './Chrome';
 import './birthday.css';
@@ -22,6 +22,56 @@ function StickerGroup({side, numbers}){
   return <div className={'birthday-stickers birthday-stickers--'+side} aria-hidden="true">
     {numbers.map(number=><img key={number} className={'birthday-sticker birthday-sticker--'+number} src={asset+'sticker_'+String(number).padStart(2,'0')+'.png'} alt="" draggable={false}/>)}
   </div>;
+}
+
+function MontageMedia({item,className,active}){
+  if(!item?.src)return null;
+  return isBirthdayVideo(item)?<video className={className} src={item.src} autoPlay={active} muted loop playsInline preload="metadata" aria-hidden="true"/>:<img className={className} src={item.src} alt="" loading="lazy"/>;
+}
+
+function BirthdayMontage({content,page,photos}){
+  const sectionRef=useRef(null);
+  const [index,setIndex]=useState(0),[visible,setVisible]=useState(false),[playing,setPlaying]=useState(true);
+  const slides=useMemo(()=>{
+    const media=(src,mediaType)=>typeof src==='string'&&src.trim()?{src,mediaType}:null;
+    const unique=items=>items.filter(Boolean).filter((item,i,array)=>array.findIndex(x=>x.src===item.src)===i).slice(0,3);
+    const home=content?.home?.media||{},story=content?.story||{},events=content?.events||{},catering=content?.catering||{},menu=content?.menu||{};
+    const chapters=[
+      {label:'The Pilgrimage',accent:'where it all began.',media:unique([media(home.videoSrc,'video'),media(home.imageOne),media(home.imageTwo)])},
+      {label:'Our Story',accent:'two hearts unified.',media:unique([media(story.leadPhoto?.src),...(story.photos||[]).filter(Boolean).map(photo=>media(photo.src))])},
+      {label:'Her Beauty',accent:'my lidul munchkin.',media:unique([media(events.leadImage),...(events.cards||[]).filter(Boolean).map(card=>media(card.image))])},
+      {label:'Arsh',accent:'always yours.',media:unique([media(catering.leadImage),media(catering.editorial?.image)])},
+      {label:'Our Love',accent:'the little worlds within us.',media:unique((menu.sections||[]).filter(Boolean).map(item=>media(item.image)))},
+      {label:'Happy Birthday',accent:page.name,media:unique([...photos,media(page.videoSrc,'video')])},
+      {label:'The Pilgrimage',accent:'continues.',media:unique([media(asset+'sticker_01.png'),media(asset+'sticker_05.png'),media(asset+'sticker_09.png')])}
+    ];
+    return chapters.filter(slide=>slide.media.length);
+  },[content,page.name,page.videoSrc,photos]);
+  useEffect(()=>{
+    const query=window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(query.matches)setPlaying(false);
+    const node=sectionRef.current;
+    if(!node||!('IntersectionObserver' in window)){setVisible(true);return;}
+    const observer=new IntersectionObserver(entries=>setVisible(entries[0]?.isIntersecting||false),{threshold:.2});
+    observer.observe(node);return()=>observer.disconnect();
+  },[]);
+  useEffect(()=>{
+    if(!visible||!playing||slides.length<2)return;
+    const timer=setInterval(()=>setIndex(i=>(i+1)%slides.length),4800);
+    return()=>clearInterval(timer);
+  },[visible,playing,slides.length]);
+  const current=slides[index%slides.length];
+  if(!current)return null;
+  const advance=delta=>setIndex(i=>(i+delta+slides.length)%slides.length);
+  return <section ref={sectionRef} className="birthday-montage" aria-label="The Pilgrimage closing montage">
+    <div className="birthday-montage-mark">I/A</div>
+    <div className="birthday-montage-stage" key={index}>
+      <div className="birthday-montage-main"><MontageMedia item={current.media[0]} className="birthday-montage-image" active={visible&&playing}/></div>
+      {current.media.length>1&&<div className="birthday-montage-insets">{current.media.slice(1).map((item,i)=><div key={item.src} className={'birthday-montage-frame birthday-montage-frame--'+(i+1)}><MontageMedia item={item} className="birthday-montage-image" active={visible&&playing}/></div>)}</div>}
+      <div className="birthday-montage-caption"><h2>{current.label}</h2><p>{current.accent}</p></div>
+    </div>
+    <div className="birthday-montage-controls"><button type="button" aria-label="Previous memory" onClick={()=>advance(-1)}>←</button><div className="birthday-montage-dots" aria-label="Montage chapters">{slides.map((slide,i)=><button type="button" key={i} aria-label={'Show '+slide.label} aria-current={i===index%slides.length?'true':undefined} onClick={()=>setIndex(i)}/>)}</div><button type="button" aria-label={playing?'Pause montage':'Play montage'} onClick={()=>setPlaying(v=>!v)}>{playing?'Ⅱ':'▶'}</button><button type="button" aria-label="Next memory" onClick={()=>advance(1)}>→</button></div>
+  </section>;
 }
 
 export default function Birthday({content,settings}){
@@ -60,6 +110,7 @@ export default function Birthday({content,settings}){
       {photos.length>0&&<section id="birthday-photos" className="birthday-gallery" aria-label="Birthday memories">{photos.map((photo,index)=><figure className="birthday-photo" key={index}>{isBirthdayVideo(photo)?<video key={photo.src} src={photo.src} autoPlay muted loop playsInline controls preload="metadata" aria-label={photo.caption||'Birthday memory video'}/>:<img loading="lazy" src={photo.src} alt={photo.caption||'Birthday memory'}/>}{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>)}</section>}
       {(page.letterHeading||page.letter)&&<section id="birthday-letter" className="birthday-letter"><div className="birthday-letter-inner">{page.letterHeading&&<h2>{page.letterHeading}</h2>}{page.letter&&<p>{page.letter}</p>}<p style={{textAlign:'center',margin:'42px auto 0',fontFamily:'Cormorant Garamond, Georgia, serif',fontStyle:'italic',fontSize:'clamp(27px,4vw,48px)',lineHeight:1.2}}>kal chaldo na ab</p></div></section>}
     </div>
+    <BirthdayMontage content={content} page={page} photos={photos}/>
     <footer className="birthday-end"><Link to="/contact">← What Now</Link></footer>
   </main>
 }
