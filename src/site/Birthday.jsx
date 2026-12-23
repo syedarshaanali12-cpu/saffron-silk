@@ -11,9 +11,10 @@ export const defaultBirthday = {
   videoPoster: '',
   letterHeading: '',
   letter: '',
-  photos: [{src:'',caption:''},{src:'',caption:''},{src:'',caption:''}]
+  photos: [{src:'',caption:''},{src:'',caption:''}]
 };
 
+const isBirthdayVideo=media=>media?.mediaType==='video'||/\.(mp4|webm|mov|m4v)(?:\?|#|$)/i.test(media?.src||'');
 const asset = '/assets/images/birthday/';
 const stickerGroups = [[1,2,3,8],[4,5,6,7,9]];
 
@@ -56,7 +57,7 @@ export default function Birthday({content,settings}){
           <StickerGroup side="right" numbers={stickerGroups[1]}/>
         </div>
       </section>
-      {photos.length>0&&<section id="birthday-photos" className="birthday-gallery" aria-label="Birthday photographs">{photos.map((photo,index)=><figure className="birthday-photo" key={index}><img loading="lazy" src={photo.src} alt={photo.caption||'Birthday memory'}/>{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>)}</section>}
+      {photos.length>0&&<section id="birthday-photos" className="birthday-gallery" aria-label="Birthday memories">{photos.map((photo,index)=><figure className="birthday-photo" key={index}>{isBirthdayVideo(photo)?<video key={photo.src} src={photo.src} autoPlay muted loop playsInline controls preload="metadata" aria-label={photo.caption||'Birthday memory video'}/>:<img loading="lazy" src={photo.src} alt={photo.caption||'Birthday memory'}/>}{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>)}</section>}
       {(page.letterHeading||page.letter)&&<section id="birthday-letter" className="birthday-letter"><div className="birthday-letter-inner">{page.letterHeading&&<h2>{page.letterHeading}</h2>}{page.letter&&<p>{page.letter}</p>}</div></section>}
     </div>
     <footer className="birthday-end"><Link to="/contact">← What Now</Link></footer>

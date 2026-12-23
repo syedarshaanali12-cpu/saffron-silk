@@ -80,3 +80,5 @@
   .birthday-page .birthday-scrapbook-section .birthday-stickers--left .birthday-sticker{width:calc(25% - 8px)}
   .birthday-page .birthday-scrapbook-section .birthday-flourish{font-size:38px;margin-top:12px}
 }
+
+.birthday-page .birthday-photo video{display:block;width:100%;height:auto;max-height:800px;object-fit:contain;background:#120b09}
