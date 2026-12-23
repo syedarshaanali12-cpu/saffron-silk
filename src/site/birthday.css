@@ -289,3 +289,21 @@
 @keyframes birthday-popper-top-flight{0%{opacity:0;transform:translate3d(0,-20px,0) scale(.5) rotate(0)}5%{opacity:1;transform:translate3d(calc(var(--travel)*.45),16vh,0) scale(1) rotate(60deg)}27%{opacity:1;transform:translate3d(var(--travel),52vh,0) rotate(calc(var(--spin)*.45))}43%{opacity:.95}60%,100%{opacity:0;transform:translate3d(var(--end-travel),var(--drop),0) rotate(var(--spin))}}
 @keyframes birthday-flash-repeat{0%,19%,100%{opacity:0;transform:scale(.4)}3%{opacity:.95;transform:scale(1.35)}12%{opacity:0;transform:scale(1.9)}}
 @media(prefers-reduced-motion:reduce){.birthday-page .birthday-side-bursts{display:none}}
+
+
+/* Scrapbook: the nine stickers pop onto the paper individually, alternating sides. */
+.birthday-page[data-scroll-ready="true"] .birthday-scrapbook-section[data-scroll-reveal="scrapbook"] .birthday-sticker{--sticker-delay:0s;opacity:0;scale:.45;animation:none}
+.birthday-page[data-scroll-ready="true"] .birthday-scrapbook-section[data-scroll-visible="true"] .birthday-sticker{
+  animation:birthday-sticker-peel .7s cubic-bezier(.2,.75,.3,1.25) var(--sticker-delay) both,birthday-sticker-float 5s ease-in-out calc(var(--sticker-delay) + .8s) infinite;
+}
+.birthday-page .birthday-scrapbook-section .birthday-stickers--left .birthday-sticker:nth-child(1){--sticker-delay:.18s!important}
+.birthday-page .birthday-scrapbook-section .birthday-stickers--right .birthday-sticker:nth-child(1){--sticker-delay:.40s!important}
+.birthday-page .birthday-scrapbook-section .birthday-stickers--left .birthday-sticker:nth-child(2){--sticker-delay:.62s!important}
+.birthday-page .birthday-scrapbook-section .birthday-stickers--right .birthday-sticker:nth-child(2){--sticker-delay:.84s!important}
+.birthday-page .birthday-scrapbook-section .birthday-stickers--left .birthday-sticker:nth-child(3){--sticker-delay:1.06s!important}
+.birthday-page .birthday-scrapbook-section .birthday-stickers--right .birthday-sticker:nth-child(3){--sticker-delay:1.28s!important}
+.birthday-page .birthday-scrapbook-section .birthday-stickers--left .birthday-sticker:nth-child(4){--sticker-delay:1.50s!important}
+.birthday-page .birthday-scrapbook-section .birthday-stickers--right .birthday-sticker:nth-child(4){--sticker-delay:1.72s!important}
+.birthday-page .birthday-scrapbook-section .birthday-stickers--right .birthday-sticker:nth-child(5){--sticker-delay:1.94s!important}
+@keyframes birthday-sticker-peel{0%{opacity:0;scale:.45;rotate:-12deg}54%{opacity:1;scale:1.13;rotate:5deg}80%{opacity:1;scale:.96;rotate:-2deg}100%{opacity:1;scale:1;rotate:0deg}}
+@media(prefers-reduced-motion:reduce){.birthday-page[data-scroll-ready="true"] .birthday-scrapbook-section[data-scroll-reveal="scrapbook"] .birthday-sticker{opacity:1;scale:1;rotate:none;animation:none!important}}
