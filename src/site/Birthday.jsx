@@ -108,6 +108,9 @@ export default function Birthday({content,settings}){
       <div ref={curtainWindow} className="birthday-curtain-window">
     <section className="birthday-hero">
       <div className="birthday-celebration" aria-hidden="true">
+        <div className="birthday-side-bursts">
+          {Array.from({length:168},(_,i)=>{const side=i%2===0?'left':'right',direction=side==='left'?1:-1,range=20+(i*19)%50;return <i key={'pop-'+i} className={'birthday-popper birthday-popper--'+side} style={{'--delay':(.12+(i%3)*.73+(i%8)*.025)+'s','--duration':(2.9+(i%7)*.24)+'s','--launch-y':(68+(i*13)%16)+'%','--travel':(range*direction)+'vw','--end-travel':((range+12)*direction)+'vw','--rise':(-(22+(i*11)%59))+'vh','--drop':(25+(i*7)%36)+'vh','--spin':((i%2?1:-1)*(480+(i%6)*180))+'deg','--tone':['#ffd477','#fffaf2','#f8a0ac','#f0647c','#e5b5f6','#b9dcff','#ffbb67','#e9d6a1'][i%8]}}/>})}
+        </div>
         {Array.from({length:42},(_,i)=><i key={'confetti-'+i} className="birthday-confetti" style={{'--x':((i*37+7)%100)+'%','--delay':((i%12)*.12)+'s','--duration':(5.5+(i%8)*.4)+'s','--drift':(((i*19)%150)-75)+'px','--rotation':((i%7+2)*180)+'deg','--tone':['#f4d7a4','#e4ceba','#e99b9c','#fffaf2'][i%4]}}/>)}
         {Array.from({length:14},(_,i)=><span key={'sparkle-'+i} className="birthday-sparkle" style={{'--x':(i%2?78+(i*7)%18:3+(i*11)%19)+'%','--y':(10+(i*17)%76)+'%','--delay':(-(i%8)*.7)+'s','--size':(15+(i%4)*7)+'px'}}>{i%3===0?'♡':'✦'}</span>)}
       </div>

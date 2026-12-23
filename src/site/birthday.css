@@ -238,3 +238,20 @@
   background-position:calc(0% - var(--fold-drift)) center,right center;
   box-shadow:inset 12px 0 20px rgba(33,6,9,calc(var(--fold-strength)*.45)),-12px 0 25px rgba(18,3,4,calc(var(--fold-strength)*.65));
 }
+
+
+/* Party poppers: three generous bursts launched from both edges. */
+.birthday-page .birthday-side-bursts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.birthday-page .birthday-popper{position:absolute;top:var(--launch-y);width:10px;height:17px;border-radius:2px;background:var(--tone);opacity:0;will-change:transform,opacity;animation:birthday-popper-flight var(--duration) var(--delay) cubic-bezier(.15,.5,.3,1) 1 both}
+.birthday-page .birthday-popper--left{left:-8px}
+.birthday-page .birthday-popper--right{right:-8px}
+.birthday-page .birthday-popper:nth-child(3n){width:7px;height:7px;border-radius:50%}
+.birthday-page .birthday-popper:nth-child(5n){width:6px;height:24px;border-radius:3px}
+.birthday-page .birthday-popper:nth-child(7n){width:15px;height:6px}
+.birthday-page .birthday-side-bursts::before,.birthday-page .birthday-side-bursts::after{content:"";position:absolute;top:75%;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#fffaf2d9 0%,#ffd47788 19%,transparent 65%);opacity:0;animation:birthday-popper-flash .82s ease-out .12s 3}
+.birthday-page .birthday-side-bursts::before{left:-22px}
+.birthday-page .birthday-side-bursts::after{right:-22px}
+@keyframes birthday-popper-flight{0%{opacity:0;transform:translate3d(0,0,0) scale(.4) rotate(0)}4%{opacity:1;transform:translate3d(calc(var(--travel)*.09),calc(var(--rise)*.22),0) scale(1) rotate(35deg)}40%{opacity:1;transform:translate3d(var(--travel),var(--rise),0) rotate(calc(var(--spin)*.45))}74%{opacity:.95}100%{opacity:0;transform:translate3d(var(--end-travel),var(--drop),0) rotate(var(--spin))}}
+@keyframes birthday-popper-flash{0%,100%{opacity:0;transform:scale(.4)}15%{opacity:.95;transform:scale(1.35)}70%{opacity:0;transform:scale(1.9)}}
+@media(max-width:640px){.birthday-page .birthday-popper{width:7px;height:12px}.birthday-page .birthday-popper:nth-child(5n){width:5px;height:17px}}
+@media(prefers-reduced-motion:reduce){.birthday-page .birthday-side-bursts{display:none}}
