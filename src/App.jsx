@@ -5,6 +5,7 @@ import { SiteExperience } from './site/Chrome';
 import Home from './site/Home';
 import { Story, Events, Catering, Menu, Contact } from './site/Pages';
 import Admin from './site/Admin';
+import Birthday, { defaultBirthday } from './site/Birthday';
 
 const replaceBrandText=value=>{
   if(typeof value==='string') return value.replace(/S\/S/g,'I/A').replace(/s\/s/g,'I/A').replace(/The Proposal/gi,'The Pilgrimage').replace(/Saffron\s*&\s*Silk/gi,'The Pilgrimage').replace(/Saffron and Silk/gi,'The Pilgrimage');
@@ -20,6 +21,11 @@ const applyRequestedCopy=content=>{
     ...item,
     label:item.href==='/brand-story'?'Our Story':item.href==='/events'?'Her Beauty':item.href==='/menu'?'Our Love':item.href==='/catering'?'Arsh':item.label
   }));
+  const birthdayNav=next.shared.navigation.find(item=>item.href==='/birthday')||{href:'/birthday',label:'Happy Birthday'};
+  next.shared.navigation=next.shared.navigation.filter(item=>item.href!=='/birthday');
+  const whatNowIndex=next.shared.navigation.findIndex(item=>item.href==='/contact');
+  next.shared.navigation.splice(whatNowIndex<0?next.shared.navigation.length:whatNowIndex+1,0,birthdayNav);
+  next.birthday={...defaultBirthday,...next.birthday,photos:Array.isArray(next.birthday?.photos)?next.birthday.photos:defaultBirthday.photos};
   next.home={...(next.home||{}),eyebrow:'The Dame The Brute',headline:'ACTIONS ONLY',headlineAccent:'they speak.',storyPanel:{...(next.home?.storyPanel||{}),kicker:'two hearts unified',heading:'our versions of love,',headingSecondLine:'without compromise',note:'An original form of love that combines our ecstasy with passion. Pilgrimage, where we come together as one this time.'}};
   next.music={
     ...(next.music||{}),
@@ -143,6 +149,7 @@ export default function App(){
       <Route path="/catering" element={ready?<Catering content={c} settings={s}/>:<Loading error={error}/>}/>
       <Route path="/menu" element={ready?<Menu content={c} settings={s}/>:<Loading error={error}/>}/>
       <Route path="/contact" element={ready?<Contact content={c} settings={s}/>:<Loading error={error}/>}/>
+      <Route path="/birthday" element={<Birthday content={c} settings={s}/>}/>
       <Route path="*" element={<Navigate to="/" replace/>}/>
     </Routes>
   </>
