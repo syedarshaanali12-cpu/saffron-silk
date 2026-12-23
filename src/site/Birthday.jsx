@@ -96,10 +96,10 @@ export default function Birthday({content,settings}){
     if(!stage||!frame||!page.videoSrc||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     stage.dataset.curtainReady='true';
     let raf=0;
-    const measure=()=>{raf=0;const travel=Math.max(1,stage.offsetHeight-frame.offsetHeight);const progress=Math.max(0,Math.min(1,-stage.getBoundingClientRect().top/travel));stage.style.setProperty('--curtain-y',(-100*progress)+'%');stage.style.setProperty('--curtain-progress',String(progress));stage.dataset.curtainOpened=progress>.3?'true':'false';};
+    const measure=()=>{raf=0;const travel=Math.max(1,stage.offsetHeight-frame.offsetHeight);const progress=Math.max(0,Math.min(1,-stage.getBoundingClientRect().top/travel));stage.style.setProperty('--curtain-y',(-100*progress)+'%');stage.style.setProperty('--curtain-progress',String(progress));const fold=Math.min(1,progress*3.7);const strength=fold*fold*(3-2*fold);stage.style.setProperty('--fold-strength',String(strength));stage.style.setProperty('--fold-size',(124-86*progress)+'px');stage.style.setProperty('--fold-drift',(progress*64)+'px');stage.dataset.curtainOpened=progress>.3?'true':'false';};
     const schedule=()=>{if(!raf)raf=requestAnimationFrame(measure)};
     measure();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
-    return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);if(raf)cancelAnimationFrame(raf);delete stage.dataset.curtainReady;delete stage.dataset.curtainOpened;stage.style.removeProperty('--curtain-y');stage.style.removeProperty('--curtain-progress');};
+    return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);if(raf)cancelAnimationFrame(raf);delete stage.dataset.curtainReady;delete stage.dataset.curtainOpened;stage.style.removeProperty('--curtain-y');stage.style.removeProperty('--curtain-progress');stage.style.removeProperty('--fold-strength');stage.style.removeProperty('--fold-size');stage.style.removeProperty('--fold-drift');};
   },[page.videoSrc]);
   return <main ref={scrollRoot} className="subpage birthday-page">
     {content?.shared?.navigation?<SiteHeader content={content} active="/birthday" tone="dark"/>:<Link className="birthday-back" to="/">← The Pilgrimage</Link>}

@@ -214,3 +214,27 @@
 .birthday-page .birthday-curtain-stage[data-curtain-opened="true"] .birthday-hero .birthday-copy,
 .birthday-page .birthday-curtain-stage[data-curtain-opened="true"] .birthday-hero .birthday-celebration{visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero{background:radial-gradient(ellipse at 50% 28%,#8b4241 0%,#632321 49%,#3b1718 100%);pointer-events:auto}.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::before,.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::after{display:none}.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero .birthday-copy{visibility:visible;opacity:1}}
+
+
+/* Start as the original uninterrupted red canvas; gather fabric only during scroll. */
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"]{--fold-strength:0;--fold-size:124px;--fold-drift:0px}
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::before,
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::after{
+  --pleat-dark:rgba(25,3,9,calc(var(--fold-strength)*.78));
+  --pleat-mid:rgba(59,10,18,calc(var(--fold-strength)*.55));
+  --pleat-light:rgba(238,155,145,calc(var(--fold-strength)*.26));
+  --pleat-velvet:rgba(122,38,47,calc(var(--fold-strength)*.22));
+  background-size:var(--fold-size) 100%,200% 100%;
+  background-repeat:repeat-x,no-repeat;
+  border-color:rgba(226,173,144,calc(var(--fold-strength)*.4));
+}
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::before{
+  background-image:linear-gradient(90deg,var(--pleat-dark) 0%,var(--pleat-mid) 12%,var(--pleat-velvet) 27%,var(--pleat-light) 43%,transparent 58%,var(--pleat-velvet) 72%,var(--pleat-mid) 88%,var(--pleat-dark) 100%),radial-gradient(ellipse at 50% 28%,#8b4241 0%,#632321 49%,#3b1718 100%);
+  background-position:calc(100% + var(--fold-drift)) center,left center;
+  box-shadow:inset -12px 0 20px rgba(33,6,9,calc(var(--fold-strength)*.45)),12px 0 25px rgba(18,3,4,calc(var(--fold-strength)*.65));
+}
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::after{
+  background-image:linear-gradient(270deg,var(--pleat-dark) 0%,var(--pleat-mid) 12%,var(--pleat-velvet) 27%,var(--pleat-light) 43%,transparent 58%,var(--pleat-velvet) 72%,var(--pleat-mid) 88%,var(--pleat-dark) 100%),radial-gradient(ellipse at 50% 28%,#8b4241 0%,#632321 49%,#3b1718 100%);
+  background-position:calc(0% - var(--fold-drift)) center,right center;
+  box-shadow:inset 12px 0 20px rgba(33,6,9,calc(var(--fold-strength)*.45)),-12px 0 25px rgba(18,3,4,calc(var(--fold-strength)*.65));
+}
