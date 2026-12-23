@@ -95,11 +95,34 @@ export default function Birthday({content,settings}){
     const stage=curtainStage.current,frame=curtainWindow.current;
     if(!stage||!frame||!page.videoSrc||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     stage.dataset.curtainReady='true';
-    let raf=0;
-    const measure=()=>{raf=0;const travel=Math.max(1,stage.offsetHeight-frame.offsetHeight);const progress=Math.max(0,Math.min(1,-stage.getBoundingClientRect().top/travel));stage.style.setProperty('--curtain-y',(-100*progress)+'%');stage.style.setProperty('--curtain-progress',String(progress));const fold=Math.min(1,progress*3.7);const strength=fold*fold*(3-2*fold);stage.style.setProperty('--fold-strength',String(strength));stage.style.setProperty('--fold-size',(124-86*progress)+'px');stage.style.setProperty('--fold-drift',(progress*64)+'px');stage.dataset.curtainOpened=progress>.3?'true':'false';};
+    let raf=0,lastProgress=0,lastTime=performance.now(),sway=0;
+    const makeEdge=(right,amplitude,phase)=>{
+      const points=[];
+      for(let i=0;i<=32;i++){const y=i/32*100;const bend=amplitude*Math.pow(i/32,1.25)*(.52+.48*Math.sin(phase+i/32*5.6+(right?1.1:0)));points.push((right?bend:100-bend).toFixed(2)+'% '+y.toFixed(2)+'%');}
+      return 'polygon('+(right?['100% 0%','100% 100%',...points.reverse()]:['0% 0%',...points,'0% 100%']).join(',')+')';
+    };
+    const measure=(now=performance.now())=>{
+      raf=0;const travel=Math.max(1,stage.offsetHeight-frame.offsetHeight);
+      const progress=Math.max(0,Math.min(1,-stage.getBoundingClientRect().top/travel));
+      const delta=progress-lastProgress,dt=Math.max(16,now-lastTime);
+      const force=Math.max(-1,Math.min(1,delta*2400/dt));
+      sway=sway*.87+force*.13;lastProgress=progress;lastTime=now;
+      const fold=Math.min(1,progress*3.7),strength=fold*fold*(3-2*fold),open=Math.sin(Math.PI*progress),phase=now*.0032;
+      const amplitude=open*(2.8+Math.abs(sway)*3.6),lean=open*(Math.sin(phase)*.85+sway*1.6);
+      stage.style.setProperty('--curtain-y',(-100*progress)+'%');
+      stage.style.setProperty('--curtain-progress',String(progress));
+      stage.style.setProperty('--fold-strength',String(strength));
+      stage.style.setProperty('--fold-size',(124-76*progress+Math.sin(phase)*open*9)+'px');
+      stage.style.setProperty('--fold-drift',(progress*52+Math.sin(phase*.85)*open*18+sway*open*12)+'px');
+      stage.style.setProperty('--cloth-lean',lean.toFixed(3)+'deg');
+      stage.style.setProperty('--cloth-left-clip',makeEdge(false,amplitude,phase));
+      stage.style.setProperty('--cloth-right-clip',makeEdge(true,amplitude,phase+.8));
+      stage.dataset.curtainOpened=progress>.3?'true':'false';
+      if(progress>0&&progress<1)raf=requestAnimationFrame(measure);
+    };
     const schedule=()=>{if(!raf)raf=requestAnimationFrame(measure)};
     measure();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
-    return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);if(raf)cancelAnimationFrame(raf);delete stage.dataset.curtainReady;delete stage.dataset.curtainOpened;stage.style.removeProperty('--curtain-y');stage.style.removeProperty('--curtain-progress');stage.style.removeProperty('--fold-strength');stage.style.removeProperty('--fold-size');stage.style.removeProperty('--fold-drift');};
+    return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);if(raf)cancelAnimationFrame(raf);delete stage.dataset.curtainReady;delete stage.dataset.curtainOpened;stage.style.removeProperty('--curtain-y');stage.style.removeProperty('--curtain-progress');stage.style.removeProperty('--fold-strength');stage.style.removeProperty('--fold-size');stage.style.removeProperty('--fold-drift');stage.style.removeProperty('--cloth-lean');stage.style.removeProperty('--cloth-left-clip');stage.style.removeProperty('--cloth-right-clip');};
   },[page.videoSrc]);
   return <main ref={scrollRoot} className="subpage birthday-page">
     {content?.shared?.navigation?<SiteHeader content={content} active="/birthday" tone="dark"/>:<Link className="birthday-back" to="/">← The Pilgrimage</Link>}
@@ -110,6 +133,7 @@ export default function Birthday({content,settings}){
       <div className="birthday-celebration" aria-hidden="true">
         <div className="birthday-side-bursts">
           {Array.from({length:168},(_,i)=>{const side=i%2===0?'left':'right',direction=side==='left'?1:-1,range=20+(i*19)%50;return <i key={'pop-'+i} className={'birthday-popper birthday-popper--'+side} style={{'--delay':(.12+(i%3)*.73+(i%8)*.025)+'s','--duration':(2.9+(i%7)*.24)+'s','--launch-y':(68+(i*13)%16)+'%','--travel':(range*direction)+'vw','--end-travel':((range+12)*direction)+'vw','--rise':(-(22+(i*11)%59))+'vh','--drop':(25+(i*7)%36)+'vh','--spin':((i%2?1:-1)*(480+(i%6)*180))+'deg','--tone':['#ffd477','#fffaf2','#f8a0ac','#f0647c','#e5b5f6','#b9dcff','#ffbb67','#e9d6a1'][i%8]}}/>})}
+          {Array.from({length:84},(_,i)=><i key={'pop-top-'+i} className="birthday-popper birthday-popper--top" style={{'--top-x':((i*37+9)%100)+'%','--delay':(1.05+(i%3)*.8+(i%9)*.027)+'s','--travel':(((i*19)%40)-20)+'vw','--end-travel':(((i*13)%52)-26)+'vw','--drop':(75+(i*7)%35)+'vh','--spin':((i%2?1:-1)*(540+(i%6)*180))+'deg','--tone':['#ffd477','#fffaf2','#f8a0ac','#f0647c','#e5b5f6','#b9dcff','#ffbb67','#e9d6a1'][i%8]}}/>)}
         </div>
         {Array.from({length:42},(_,i)=><i key={'confetti-'+i} className="birthday-confetti" style={{'--x':((i*37+7)%100)+'%','--delay':((i%12)*.12)+'s','--duration':(5.5+(i%8)*.4)+'s','--drift':(((i*19)%150)-75)+'px','--rotation':((i%7+2)*180)+'deg','--tone':['#f4d7a4','#e4ceba','#e99b9c','#fffaf2'][i%4]}}/>)}
         {Array.from({length:14},(_,i)=><span key={'sparkle-'+i} className="birthday-sparkle" style={{'--x':(i%2?78+(i*7)%18:3+(i*11)%19)+'%','--y':(10+(i*17)%76)+'%','--delay':(-(i%8)*.7)+'s','--size':(15+(i%4)*7)+'px'}}>{i%3===0?'♡':'✦'}</span>)}

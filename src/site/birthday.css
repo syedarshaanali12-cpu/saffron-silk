@@ -255,3 +255,37 @@
 @keyframes birthday-popper-flash{0%,100%{opacity:0;transform:scale(.4)}15%{opacity:.95;transform:scale(1.35)}70%{opacity:0;transform:scale(1.9)}}
 @media(max-width:640px){.birthday-page .birthday-popper{width:7px;height:12px}.birthday-page .birthday-popper:nth-child(5n){width:5px;height:17px}}
 @media(prefers-reduced-motion:reduce){.birthday-page .birthday-side-bursts{display:none}}
+
+
+/* Soft velvet: matte highlights, fine weave, breathing folds, and a scalloped moving edge. */
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::before,
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::after{
+  --pleat-dark:rgba(33,7,15,calc(var(--fold-strength)*.46));
+  --pleat-mid:rgba(66,16,26,calc(var(--fold-strength)*.32));
+  --pleat-light:rgba(215,130,133,calc(var(--fold-strength)*.13));
+  --pleat-velvet:rgba(109,34,44,calc(var(--fold-strength)*.16));
+  background-size:var(--fold-size) 100%,4px 4px,200% 100%;
+  background-repeat:repeat-x,repeat,no-repeat;
+  border-color:transparent;
+  box-shadow:0 8px 20px rgba(18,3,4,calc(var(--fold-strength)*.24));
+}
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::before{
+  background-image:linear-gradient(90deg,var(--pleat-dark) 0%,var(--pleat-mid) 18%,var(--pleat-velvet) 34%,var(--pleat-light) 48%,transparent 65%,var(--pleat-mid) 88%,var(--pleat-dark) 100%),repeating-linear-gradient(0deg,rgba(255,225,207,calc(var(--fold-strength)*.019)) 0px,rgba(45,8,17,calc(var(--fold-strength)*.035)) 1px,transparent 2px,transparent 4px),radial-gradient(ellipse at 50% 28%,#8b4241 0%,#632321 49%,#3b1718 100%);
+  background-position:calc(100% + var(--fold-drift)) center,0 0,left center;
+  clip-path:var(--cloth-left-clip,none);
+  transform:translate3d(var(--curtain-y),0,0) skewX(var(--cloth-lean,0deg));transform-origin:top left;
+}
+.birthday-page .birthday-curtain-stage[data-curtain-ready="true"] .birthday-hero::after{
+  background-image:linear-gradient(270deg,var(--pleat-dark) 0%,var(--pleat-mid) 18%,var(--pleat-velvet) 34%,var(--pleat-light) 48%,transparent 65%,var(--pleat-mid) 88%,var(--pleat-dark) 100%),repeating-linear-gradient(0deg,rgba(255,225,207,calc(var(--fold-strength)*.019)) 0px,rgba(45,8,17,calc(var(--fold-strength)*.035)) 1px,transparent 2px,transparent 4px),radial-gradient(ellipse at 50% 28%,#8b4241 0%,#632321 49%,#3b1718 100%);
+  background-position:calc(0% - var(--fold-drift)) center,0 0,right center;
+  clip-path:var(--cloth-right-clip,none);
+  transform:translate3d(calc(0% - var(--curtain-y)),0,0) skewX(calc(0deg - var(--cloth-lean,0deg)));transform-origin:top right;
+}
+/* Three-way, recurring poppers so the celebration is hard to miss. */
+.birthday-page .birthday-popper{animation:birthday-popper-repeat 7.5s var(--delay) cubic-bezier(.15,.5,.3,1) infinite both}
+.birthday-page .birthday-popper--top{top:-25px;left:var(--top-x);right:auto;animation-name:birthday-popper-top-flight;animation-timing-function:cubic-bezier(.25,.65,.35,1)}
+.birthday-page .birthday-side-bursts::before,.birthday-page .birthday-side-bursts::after{animation:birthday-flash-repeat 7.5s .12s ease-out infinite}
+@keyframes birthday-popper-repeat{0%{opacity:0;transform:translate3d(0,0,0) scale(.4) rotate(0)}3%{opacity:1;transform:translate3d(calc(var(--travel)*.12),calc(var(--rise)*.25),0) scale(1) rotate(35deg)}20%{opacity:1;transform:translate3d(var(--travel),var(--rise),0) rotate(calc(var(--spin)*.45))}40%{opacity:.95}54%,100%{opacity:0;transform:translate3d(var(--end-travel),var(--drop),0) rotate(var(--spin))}}
+@keyframes birthday-popper-top-flight{0%{opacity:0;transform:translate3d(0,-20px,0) scale(.5) rotate(0)}5%{opacity:1;transform:translate3d(calc(var(--travel)*.45),16vh,0) scale(1) rotate(60deg)}27%{opacity:1;transform:translate3d(var(--travel),52vh,0) rotate(calc(var(--spin)*.45))}43%{opacity:.95}60%,100%{opacity:0;transform:translate3d(var(--end-travel),var(--drop),0) rotate(var(--spin))}}
+@keyframes birthday-flash-repeat{0%,19%,100%{opacity:0;transform:scale(.4)}3%{opacity:.95;transform:scale(1.35)}12%{opacity:0;transform:scale(1.9)}}
+@media(prefers-reduced-motion:reduce){.birthday-page .birthday-side-bursts{display:none}}
