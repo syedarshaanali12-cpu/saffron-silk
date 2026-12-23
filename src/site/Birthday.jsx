@@ -11,7 +11,7 @@ export const defaultBirthday = {
   videoPoster: '',
   letterHeading: '',
   letter: '',
-  photos: [{src:'',caption:''},{src:'',caption:''}]
+  photos: [{src:'/assets/videos/birthday/snapchat-1507502811.mp4',caption:'',mediaType:'video'},{src:'/assets/videos/birthday/snapchat-627082763.mp4',caption:'',mediaType:'video'}]
 };
 
 const isBirthdayVideo=media=>media?.mediaType==='video'||/\.(mp4|webm|mov|m4v)(?:\?|#|$)/i.test(media?.src||'');
