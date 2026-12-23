@@ -7,7 +7,7 @@ export const defaultBirthday = {
   heading: 'HAPPY BIRTHDAY',
   name: 'Ilma.',
   introduction: '',
-  videoSrc: '',
+  videoSrc: '/assets/videos/birthday/ilma-birthday.mp4',
   videoPoster: '',
   letterHeading: '',
   letter: '',
