@@ -82,6 +82,10 @@ export default function Birthday({content,settings}){
     {content?.shared?.navigation?<SiteHeader content={content} active="/birthday" tone="dark"/>:<Link className="birthday-back" to="/">← The Pilgrimage</Link>}
     <SakuraPetals settings={settings}/>
     <section className="birthday-hero">
+      <div className="birthday-celebration" aria-hidden="true">
+        {Array.from({length:42},(_,i)=><i key={'confetti-'+i} className="birthday-confetti" style={{'--x':((i*37+7)%100)+'%','--delay':((i%12)*.12)+'s','--duration':(5.5+(i%8)*.4)+'s','--drift':(((i*19)%150)-75)+'px','--rotation':((i%7+2)*180)+'deg','--tone':['#f4d7a4','#e4ceba','#e99b9c','#fffaf2'][i%4]}}/>)}
+        {Array.from({length:14},(_,i)=><span key={'sparkle-'+i} className="birthday-sparkle" style={{'--x':(i%2?78+(i*7)%18:3+(i*11)%19)+'%','--y':(10+(i*17)%76)+'%','--delay':(-(i%8)*.7)+'s','--size':(15+(i%4)*7)+'px'}}>{i%3===0?'♡':'✦'}</span>)}
+      </div>
       <div className="birthday-copy">
         <div className="birthday-mark" aria-hidden="true">I/A</div>
         <h1>{page.heading}<em className="birthday-name">{page.name}</em></h1>

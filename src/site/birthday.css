@@ -143,3 +143,14 @@
 @media(prefers-reduced-motion:reduce){
   .birthday-page .birthday-hero,.birthday-page .birthday-hero .birthday-mark,.birthday-page .birthday-hero .birthday-copy h1,.birthday-page .birthday-hero .birthday-name,.birthday-page .birthday-hero .birthday-intro,.birthday-page .birthday-hero .birthday-scroll,.birthday-page .birthday-scroll span,.birthday-page .birthday-scrapbook-section .birthday-sticker,.birthday-page .birthday-scrapbook-section .birthday-flourish,.birthday-page .birthday-scrapbook-section .birthday-paper,.birthday-page .birthday-letter-inner,.birthday-page .birthday-photo,.birthday-page .birthday-montage-frame,.birthday-page .birthday-montage-caption h2,.birthday-page .birthday-montage-caption p{animation:none!important;transition:none!important;opacity:1;translate:none;scale:1}
 }
+
+.birthday-page .birthday-hero .birthday-copy{position:relative;z-index:2}
+.birthday-page .birthday-celebration{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.birthday-page .birthday-confetti{position:absolute;left:var(--x);top:-24px;width:8px;height:14px;border-radius:2px;background:var(--tone);box-shadow:0 0 8px #fff2;animation:birthday-confetti-fall var(--duration) var(--delay) cubic-bezier(.2,.65,.52,1) 1 both}
+.birthday-page .birthday-confetti:nth-child(3n){width:5px;height:5px;border-radius:50%}
+.birthday-page .birthday-confetti:nth-child(5n){width:6px;height:20px}
+.birthday-page .birthday-sparkle{position:absolute;left:var(--x);top:var(--y);font-family:Georgia,serif;font-size:var(--size);color:#f4d7a4;text-shadow:0 0 14px #f3ca80a0;line-height:1;animation:birthday-sparkle-float 4s var(--delay) ease-in-out infinite}
+@keyframes birthday-confetti-fall{0%{opacity:0;transform:translate3d(0,-24px,0) rotate(0)}8%{opacity:.95}74%{opacity:.88}100%{opacity:0;transform:translate3d(var(--drift),108svh,0) rotate(var(--rotation))}}
+@keyframes birthday-sparkle-float{0%,100%{opacity:.25;transform:translateY(6px) scale(.75)}50%{opacity:1;transform:translateY(-9px) scale(1.2)}}
+@media(max-width:640px){.birthday-page .birthday-confetti{width:6px;height:11px}.birthday-page .birthday-sparkle{font-size:calc(var(--size)*.72)}}
+@media(prefers-reduced-motion:reduce){.birthday-page .birthday-celebration{display:none}}
