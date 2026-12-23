@@ -5,7 +5,7 @@ const PETALS=[[3,-3,13],[9,-9,17],[15,-1,15],[21,-12,19],[28,-6,14],[34,-16,21],
 const routeKey=pathname=>pathname.replace(/\/+$/,'')||'/';
 const getAudioSrc=theme=>theme?.audioSrc||theme?.audioUrl||theme?.musicSrc||theme?.src||'';
 const getAudioTitle=theme=>{if(theme?.title)return theme.title;const src=getAudioSrc(theme);if(!src)return'';try{return decodeURIComponent(new URL(src,location.origin).pathname.split('/').pop()||'')}catch{return src.split('/').pop()||''}};
-const findPageMusic=(music,pathname)=>{const key=routeKey(pathname),theme=music?.[key]??music?.[pathname]??music?.[`${key}/`];if(theme)return theme;return Object.entries(music||{}).find(([route])=>routeKey(route)===key)?.[1]??music?.['/']};
+const findPageMusic=(music,pathname)=>{const key=routeKey(pathname),theme=music?.[key]??music?.[pathname]??music?.[`${key}/`];if(key==='/birthday')return getAudioSrc(theme)?theme:{audioSrc:'/assets/audio/birthday/alfaaz.mp3',title:'Alfaaz'};if(theme)return theme;return Object.entries(music||{}).find(([route])=>routeKey(route)===key)?.[1]??music?.['/']};
 
 export function SakuraPetals({settings}){const amount=Math.max(0,Math.min(PETALS.length,Number(settings?.effects?.petalAmount??PETALS.length)));if(settings?.effects?.showPetalsOnInteriorPages===false||amount===0)return null;return <div className="sakura-layer" aria-hidden="true">{PETALS.slice(0,amount).map(([left,delay,duration],index)=><i key={`${left}-${delay}`} className={`sakura-petal sakura-petal--${(index%5)+1}`} style={{left:`${left}%`,animationDelay:`${delay}s`,animationDuration:`${duration}s`}}/>)}</div>}
 
